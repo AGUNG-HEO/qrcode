@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>심플 QR 코드 생성기</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f7f6;
+        }
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+        h2 { color: #333; margin-bottom: 1.5rem; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        input:focus { border-color: #007bff; }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #0056b3; }
+        #qrcode {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+        #qrcode img {
+            border: 5px solid white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>QR 코드 생성기</h2>
+    <input type="text" id="text-input" placeholder="URL 또는 텍스트를 입력하세요">
+    <button onclick="generateQR()">QR 코드 생성</button>
+    
+    <div id="qrcode"></div>
+</div>
+
+<script>
+    // QR 코드를 담을 변수
+    let qrcode = null;
+
+    function generateQR() {
+        const text = document.getElementById("text-input").value;
+        const qrcodeContainer = document.getElementById("qrcode");
+
+        if (!text) {
+            alert("텍스트를 입력해주세요!");
+            return;
+        }
+
+        // 기존 QR 코드가 있다면 삭제
+        qrcodeContainer.innerHTML = "";
+
+        // 새로운 QR 코드 생성
+        qrcode = new QRCode(qrcodeContainer, {
+            text: text,
+            width: 200,
+            height: 200,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    }
+</script>
+
+</body>
+</html>
